@@ -1,29 +1,30 @@
 <resources>
     <string name="app_name">Calculator</string>
-    <string name="display_zero">0</string>
 
-    <string name="btnClear">C</string>
-    <string name="btnSign">\u00B1</string>
-    <string name="btnPercent">%</string>
-    <string name="btnDivide">\u00F7</string>
+    <string-array name="button_text">
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>\u221A</item>
+        <item>C</item>
 
-    <string name="btn7">7</string>
-    <string name="btn8">8</string>
-    <string name="btn9">9</string>
-    <string name="btnMultiply">\u00D7</string>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>\u00F7</item>
+        <item>%</item>
 
-    <string name="btn4">4</string>
-    <string name="btn5">5</string>
-    <string name="btn6">6</string>
-    <string name="btnMinus">-</string>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>\u00D7</item>
+        <item>-</item>
 
-    <string name="btn1">1</string>
-    <string name="btn2">2</string>
-    <string name="btn3">3</string>
-    <string name="btnPlus">+</string>
+        <item>\u00B1</item>
+        <item>0</item>
+        <item>.</item>
+        <item>+</item>
+        <item>=</item>
+    </string-array>
 
-    <string name="btn0">0</string>
-    <string name="btnDecimal">.</string>
-    <string name="btnEquals">=</string>
-    <string name="btnSqrt">\u221A</string>
 </resources>
