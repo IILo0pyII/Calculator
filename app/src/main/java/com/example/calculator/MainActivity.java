@@ -5,6 +5,8 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.view.Gravity;
+import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.ConstraintSet;
@@ -13,6 +15,7 @@ import com.example.calculator.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
+    private CalcModel model;
 
     private static final int KEYS_HEIGHT = 4;
     private static final int KEYS_WIDTH = 5;
@@ -23,12 +26,15 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        model = new CalcModel();
+
         initLayout();
 
     }
 
     private void initLayout() {
         ConstraintLayout layout = binding.main;
+        CalculatorClickHandler click = new CalculatorClickHandler();
 
         TextView display = new TextView(this);
         display.setId(View.generateViewId());
@@ -73,6 +79,9 @@ public class MainActivity extends AppCompatActivity {
 
                 button.setText(buttonText[index]);
 
+                button.setTag(buttonText[index]);
+                button.setOnClickListener(click);
+
                 layout.addView(button);
 
                 horizontals[row][column] = id;
@@ -103,5 +112,27 @@ public class MainActivity extends AppCompatActivity {
         }
 
         set.applyTo(layout);
+    }
+
+    class CalculatorClickHandler implements View.OnClickListener {
+        @Override
+        public void onClick(View view) {
+            String tag = view.getTag().toString();
+
+            model.getInput(tag);
+            updateDisplay();
+
+
+        }
+    }
+
+    private void updateDisplay() {
+        for (int i = 0; i < binding.main.getChildCount(); i++) {
+            View child = binding.main.getChildAt(i);
+            if (child instanceof TextView && !(child instanceof Button)) {
+                ((TextView) child).setText(model.getDisplayValue());
+                break;
+            }
+        }
     }
 }
