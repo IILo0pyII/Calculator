@@ -53,6 +53,70 @@ public class CalcModel {
             return;
         }
 
+        // ± sign
+        if (input.equals("±")) {
+            if (displayValue.equals(0)) {
+                return;
+            }
+
+            if (displayValue.startsWith("-")) {
+                displayValue = displayValue.substring(1);
+            } else {
+                displayValue = "-" + displayValue;
+            }
+            return;
+        }
+
+        // Percent
+        if (input.equals("%")) {
+            double currentValue = Double.parseDouble(displayValue);
+
+            if (!operator.isEmpty()) {
+                if (operator.equals("+") || operator.equals("-")) {
+                    currentValue = (firstOp * currentValue) / 100;
+                }
+                else if (operator.equals("×") || operator.equals("÷")) {
+                    currentValue = currentValue / 100;
+                }
+            } else {
+                currentValue = currentValue / 100;
+            }
+
+            if (currentValue == (long) currentValue) {
+                displayValue = String.valueOf((long) currentValue);
+            } else {
+                displayValue = String.valueOf(currentValue);
+            }
+
+            waitForSecOp = false;
+
+            return;
+        }
+
+        // Square Root
+        if (input.equals("√")) {
+            double value = Double.parseDouble(displayValue);
+
+            if (value < 0) {
+                displayValue = "Error";
+                operator = "";
+                waitForSecOp = false;
+                return;
+            }
+
+            double result = Math.sqrt(value);
+
+            if (result == (long) result) {
+                displayValue = String.valueOf((long) result);
+            } else {
+                displayValue = String.valueOf(result);
+            }
+
+            waitForSecOp = false;
+
+            return;
+        }
+
         // Operators
         if (input.equals("+") || input.equals("-") || input.equals("×") || input.equals("÷")) {
             double inputValue = Double.parseDouble(displayValue);
@@ -123,6 +187,8 @@ public class CalcModel {
             } else {
                 displayValue = String.valueOf(result);
             }
+
+            firstOp = result;
 
             operator = "";
             waitForSecOp = false;
